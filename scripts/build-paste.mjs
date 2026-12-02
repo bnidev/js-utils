@@ -97,7 +97,7 @@ export function buildPasteBundles() {
       // real failures still throw.
       logLevel: 'error'
     })
-    const code = stamp(names) + result.outputFiles[0].text.trimEnd() + '\n'
+    const code = `${stamp(names)}${result.outputFiles[0].text.trimEnd()}\n`
     if (/(?:import|export)[^'";]*from\s*['"]\.[^'"]*['"]/.test(code)) {
       throw new Error(
         `paste for ${file.dir}/${file.name} is not self-contained (relative import survived bundling)`

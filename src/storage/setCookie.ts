@@ -38,5 +38,6 @@ export function setCookie(
     expires = `; expires=${date.toUTCString()}`
   }
 
+  // biome-ignore lint/suspicious/noDocumentCookie: Cookie Store API lacks broad browser support and is async
   document.cookie = `${name}=${encodeURIComponent(value)}${expires}; path=${path}`
 }
